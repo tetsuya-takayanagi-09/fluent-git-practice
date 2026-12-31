@@ -22,7 +22,7 @@ def title(rows):
 
 def render(rows, channel=None):
     shown = [row for row in rows if channel in (None, row["channel"])]
-    lines = [title(rows)]
+    lines = [title(shown)]
     for row in shown:
         lines.append(f"{row['received']}  {row['channel']:<5}  {row['subject']}")
 
