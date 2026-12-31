@@ -7,7 +7,7 @@ import csv
 import sys
 from pathlib import Path
 
-HEADING = "お客様の声"
+HEADING = "問い合わせ一覧"
 DATA = Path(__file__).parent / "data" / "inquiries.csv"
 
 
