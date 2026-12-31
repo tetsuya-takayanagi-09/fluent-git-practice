@@ -20,12 +20,20 @@ def title(rows):
     return f"{HEADING}（{len(rows)}件）"
 
 
+def summary(rows):
+    counts = {}
+    for row in rows:
+        counts[row["channel"]] = counts.get(row["channel"], 0) + 1
+    return "内訳: " + "、".join(f"{name} {count}件" for name, count in counts.items())
+
+
 def render(rows, channel=None):
     shown = [row for row in rows if channel in (None, row["channel"])]
-    lines = [title(rows)]
+    lines = [title(shown)]
     for row in shown:
         lines.append(f"{row['received']}  {row['channel']:<5}  {row['subject']}")
 
+    lines.append(summary(shown))
     return "\n".join(lines)
 
 
